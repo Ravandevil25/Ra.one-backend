@@ -1,5 +1,5 @@
 import express from "express";
-import { protect } from "../middleware/utils/authMiddleware";
+import { protect } from "../middleware/utils/authMiddelware";
 import { 
   registerTeacher, 
   loginTeacher,

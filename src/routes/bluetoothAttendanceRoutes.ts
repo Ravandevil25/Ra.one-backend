@@ -1,12 +1,12 @@
 import express from "express";
-import { protect } from "../middleware/utils/authMiddleware";
+import { protect } from "../middleware/utils/authMiddelware";
 import { 
   startBluetoothScan,
   processBluetoothScan,
   getAbsentStudents,
   markAbsentStudentsManually,
   getBluetoothAttendanceSummary
-} from "../controllers/bluetoothAttendanceController";
+} from "../controllers/bluetoothAttendanceControllers";
 
 const router = express.Router();
 

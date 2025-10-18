@@ -6,9 +6,10 @@ import {
   getStudentProfile,
   updateStudentProfile,
   getStudentDashboard,
-  getAllStudents
-} from "../controllers/userController";
-import { studentProtect } from "../middleware/utils/authMiddleware";
+  getAllStudents,
+  getMyProfile
+} from "../controllers/userControllers";
+import { studentProtect } from "../middleware/utils/authMiddelware";
 
 const router = express.Router();
 
@@ -18,10 +19,9 @@ router.get("/enrollment/:enrollmentNumber", getStudentEnrollmentNumber);
 router.post("/resend-code", resendOneTimeCode);
 
 // Student profile routes
-router.get("/me", studentProtect, (req, res, next) => {
+router.get("/me", studentProtect, (req, res) => {
   // delegate to controller; controller will read student from req.student
-  const handler = require('../controllers/userController').getMyProfile;
-  return handler(req, res, next);
+  return getMyProfile(req, res);
 });
 router.get("/profile/:enrollmentNumber", getStudentProfile);
 router.put("/profile/:enrollmentNumber", updateStudentProfile);

@@ -5,8 +5,8 @@ import {
   getClassAttendance, 
   getStudentAttendance, 
   getClassStatistics 
-} from "../controllers/attendanceController";
-import { protect, studentProtect } from "../middleware/utils/authMiddleware"; // 👈 import middleware
+} from "../controllers/attendanceControllers";
+import { protect, studentProtect } from "../middleware/utils/authMiddelware"; // 👈 import middleware
 import User from "../models/User";
 
 const router = Router();

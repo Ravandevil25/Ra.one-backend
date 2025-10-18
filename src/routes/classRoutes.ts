@@ -1,6 +1,6 @@
 import express from "express";
-import { protect } from "../middleware/utils/authMiddleware";
-import { createClass, addStudentsToClass, getClassStudents, getMyClasses } from "../controllers/classController";
+import { protect } from "../middleware/utils/authMiddelware";
+import { createClass, addStudentsToClass, getClassStudents, getMyClasses, manageClass } from "../controllers/classControllers";
 
 const router = express.Router();
 
@@ -12,7 +12,6 @@ router.post("/:classId/add-students", addStudentsToClass);
 router.get("/:classId/students", getClassStudents);
 router.get("/my", getMyClasses);
 // Manage (update) class details
-const { manageClass } = require("../controllers/classController");
 router.put("/:classId/manage", manageClass);
 
 export default router;
